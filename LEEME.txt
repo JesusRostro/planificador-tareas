@@ -1,0 +1,48 @@
+INSTRUCCIONES DEL SISTEMA DE PLANIFICACIÓN
+==========================================
+
+Este sistema integrado incluye un Planificador de Tareas diario y un Gestor de Metas SMART, ambas guardan los datos en archivos físicos (.json) en lugar del almacenamiento del navegador.
+
+PASOS PARA EJECUTAR:
+--------------------
+
+1. Abrir la carpeta "planificador-tareas" en terminal o PowerShell
+2. Instalar dependencias: npm install
+3. Iniciar el servidor: npm start
+4. El navegador se abrirá automáticamente en: http://localhost:3000
+5. Usa el menú de navegación para cambiar entre Planificador y Metas
+
+ARCHIVOS IMPORTANTES:
+--------------------
+- server.js: Servidor Node.js que maneja ambas aplicaciones
+- tasks.json: Archivo donde se guardan todas las tareas diarias
+- goals.json: Archivo donde se guardan todas las metas SMART
+- Horario-diario.html: Planificador de tareas por horas
+- metas-smart.html: Gestor de metas y objetivos
+- shared.css: Estilos del menú de navegación
+- package.json: Configuración del proyecto
+
+FUNCIONALIDADES:
+---------------
+PLANIFICADOR DE TAREAS:
+- Arrastra tareas pendientes al horario del día
+- Marca tareas como completadas
+- Guarda automáticamente en tasks.json
+
+GESTOR DE METAS SMART:
+- Crea metas con criterios SMART (Específico, Medible, Alcanzable, Relevante, Temporal)
+- Haz seguimiento del progreso con barra de progreso
+- Guarda automáticamente en goals.json
+
+AMBAS APLICACIONES:
+- Los datos se guardan automáticamente
+- No se pierden al cerrar el navegador
+- Los archivos .json pueden ser copiados como respaldo
+- Menú de navegación para cambiar entre ambas herramientas
+
+NOTAS:
+------
+- El servidor debe estar ejecutándose para que funcione la aplicación
+- Los archivos .json se crean automáticamente cuando guardas datos por primera vez
+- Puedes revisar/editar los archivos .json manualmente (formato JSON)
+- Para respaldar: copia los archivos tasks.json y goals.json

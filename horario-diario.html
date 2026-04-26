@@ -1,0 +1,1030 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Tareas</title>
+    <link rel="stylesheet" href="shared.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f9f6f0 url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4c8b2' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: #3a362e;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8a9b6e 0%, #6b5d54 100%);
+            color: #fffef9;
+            padding: 40px;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(90, 78, 66, 0.15);
+            border: 1px solid #c0b8a8;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            text-shadow: 1px 1px 2px rgba(90, 78, 66, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .pending-panel {
+            background: #fffef9;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(90, 78, 66, 0.1);
+            height: fit-content;
+            border: 1px solid #d8cfc0;
+        }
+
+        .task-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #d8cfc0;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #5a4e42;
+            font-size: 0.95em;
+        }
+
+        input, textarea {
+            padding: 12px;
+            border: 1px solid #b8aea0;
+            border-radius: 3px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fffef9;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #8a9b6e;
+            box-shadow: 0 0 0 2px rgba(138, 155, 110, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .btn {
+            background: #8a9b6e;
+            color: #fffef9;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-family: 'Source Sans Pro', sans-serif;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(90, 78, 66, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(90, 78, 66, 0.25);
+            background: #7a8a5e;
+        }
+
+        .btn-danger {
+            background: #b5847a;
+        }
+
+        .btn-danger:hover {
+            background: #a5766c;
+        }
+
+        .btn-warning {
+            background: #c9a66a;
+        }
+
+        .btn-warning:hover {
+            background: #b8975a;
+        }
+
+        .pending-tasks {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .pending-tasks h3 {
+            color: #6b5d54;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .pending-count {
+            background: #8a9b6e;
+            color: #fffef9;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .task-item {
+            background: #f7f5f0;
+            border: 1px dashed #a99e8a;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: move;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(90, 78, 66, 0.1);
+            border-color: #8a9b6e;
+        }
+
+        .task-item.dragging {
+            opacity: 0.6;
+            transform: scale(0.98);
+        }
+
+        .task-item.selected {
+            border: 1px solid #8a9b6e;
+            background: #e8f0e1;
+            box-shadow: 0 0 0 2px rgba(138, 155, 110, 0.3);
+        }
+
+        .task-item-title {
+            font-weight: 600;
+            color: #3a362e;
+            margin-bottom: 6px;
+            font-size: 1.05em;
+        }
+
+        .task-item-duration {
+            color: #6b5d54;
+            font-size: 0.9em;
+        }
+
+        .task-item-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-tiny {
+            padding: 5px 9px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            border: none;
+            color: #fffef9;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-tiny:hover {
+            transform: translateY(-1px);
+        }
+
+        .timeline-panel {
+            background: #fffef9;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(90, 78, 66, 0.1);
+            border: 1px solid #d8cfc0;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #d8cfc0;
+        }
+
+        .timeline-header h2 {
+            color: #6b5d54;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .hour-slot {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            min-height: 50px;
+            border-bottom: 1px solid #e8e3d9;
+            transition: background 0.3s;
+        }
+
+        .hour-slot:hover {
+            background: #f7f5f0;
+        }
+
+        .hour-slot.drag-over {
+            background: #e5e1d7;
+            border: 1px dashed #8a9b6e;
+            box-shadow: inset 0 0 10px rgba(138, 155, 110, 0.15);
+        }
+
+        .hour-label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #6b5d54;
+            padding: 15px 10px;
+            text-align: center;
+            background: #f0ede6;
+            border-radius: 0;
+            margin: 5px 10px 5px 0;
+            border: 1px solid #d8cfc0;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hour-content {
+            padding: 5px;
+            position: relative;
+        }
+
+        .task-card {
+            background: #fffef9;
+            border: 1px solid #a99e8a;
+            border-left: 4px solid #8a9b6e;
+            border-radius: 3px;
+            padding: 10px 15px;
+            margin-bottom: 5px;
+            position: relative;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(90, 78, 66, 0.08);
+            z-index: 1;
+        }
+
+        .task-card:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 10px rgba(90, 78, 66, 0.12);
+            border-color: #8a9b6e;
+        }
+
+        .task-card.completed {
+            opacity: 0.7;
+            border-color: #8a9b6e;
+            background: #f0f3ec;
+        }
+
+        .task-card.completed h3 {
+            text-decoration: line-through;
+            text-decoration-color: #8a9b6e;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .task-title {
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #3a362e;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .task-description {
+            color: #6b5d54;
+            font-size: 0.9em;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        .empty-slot {
+            color: #a99e8a;
+            font-style: italic;
+            padding: 15px;
+            text-align: center;
+            font-size: 0.95em;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .instructions {
+            background: #f0ede6;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #5a4e42;
+            border: 1px solid #d8cfc0;
+        }
+
+        .instructions p {
+            margin-bottom: 5px;
+        }
+
+        .instructions strong {
+            color: #6b5d54;
+            font-weight: 600;
+        }
+
+        .pending-tasks::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .pending-tasks::-webkit-scrollbar-track {
+            background: #f0ede6;
+            border-radius: 4px;
+        }
+
+        .pending-tasks::-webkit-scrollbar-thumb {
+            background: #a99e8a;
+            border-radius: 4px;
+        }
+
+        .pending-tasks::-webkit-scrollbar-thumb:hover {
+            background: #8a9b6e;
+        }
+
+        @media (max-width: 968px) {
+            .hour-slot {
+                grid-template-columns: 80px 1fr;
+            }
+            
+            .hour-label {
+                font-size: 0.9em;
+                padding: 12px 8px;
+            }
+        }
+
+        .slot-occupied {
+            background: #f0f3ec;
+        }
+
+        .slot-occupied .empty-slot {
+            display: none;
+        }
+        
+        .task-group-indicator {
+            background: #8a9b6e;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        
+        .delete-group-btn {
+            background: #a5766c;
+            margin-left: 5px;
+        }
+        
+        .delete-group-btn:hover {
+            background: #965c52;
+        }
+
+        /* Checkbox styling */
+        .task-checkbox {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #8a9b6e;
+            z-index: 10;
+        }
+
+        .bulk-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f0ede6;
+            border-radius: 3px;
+            border: 1px solid #d8cfc0;
+            align-items: center;
+        }
+
+        .bulk-actions button {
+            font-size: 0.9em;
+            padding: 8px 12px;
+        }
+
+        .bulk-actions span {
+            font-weight: 600;
+            color: #6b5d54;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="horario-diario.html" class="nav-link active">📅 Planificador de Tareas</a>
+        <a href="metas-smart.html" class="nav-link">🎯 Metas SMART</a>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>📅 Planificador de Tareas</h1>
+            <p>Organiza tu día</p>
+        </header>
+
+        <div class="main-content">
+            <div class="pending-panel">
+                <h2>📝 Tareas Pendientes</h2>
+                
+                <div class="instructions">
+                    <p><strong>Instrucciones:</strong></p>
+                    <p>1. Añade tus tareas pendientes</p>
+                    <p>2. Selecciona con checkboxes</p>
+                    <p>3. Arrastra todas a la vez</p>
+                    <p>4. Se asignarán en bloques consecutivos</p>
+                </div>
+
+                <form class="task-form" id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Título de la tarea</label>
+                        <input type="text" id="taskTitle" placeholder="Ej: Reunión con equipo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDuration">Duración (minutos)</label>
+                        <input type="number" id="taskDuration" placeholder="60" value="60" min="15" step="15" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDescription">Descripción (opcional)</label>
+                        <textarea id="taskDescription" placeholder="Detalles de la tarea..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">➕ Añadir a Pendientes</button>
+                </form>
+
+                <div class="pending-tasks">
+                    <div class="bulk-actions" id="bulkActions" style="display: none;">
+                        <span id="selectedCount">0 seleccionadas</span>
+                        <button class="btn-tiny btn-danger" onclick="planner.deleteSelectedTasks()">🗑️ Eliminar seleccionadas</button>
+                        <button class="btn-tiny" onclick="planner.selectAll()">✓ Todo</button>
+                        <button class="btn-tiny" onclick="planner.deselectAll()">✗ Nada</button>
+                    </div>
+                    
+                    <h3>
+                        Lista de Pendientes
+                        <span class="pending-count" id="pendingCount">0</span>
+                    </h3>
+                    <div id="pendingList"></div>
+                </div>
+            </div>
+
+            <div class="timeline-panel">
+                <div class="timeline-header">
+                    <h2>📊 Mi Horario del Día</h2>
+                    <button class="btn btn-danger" onclick="clearAllTasks()">🗑️ Limpiar Todo</button>
+                </div>
+                
+                <div id="timeline"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class DailyPlanner {
+            constructor() {
+                this.tasks = [];
+                this.slots = Array.from({length: 48}, (_, i) => i);
+                this.draggedTask = null;
+                this.selectedTasks = new Set();
+                this.init();
+            }
+
+            async init() {
+                this.tasks = await this.loadTasks();
+                this.renderPendingTasks();
+                this.renderTimeline();
+                this.setupDragAndDrop();
+                document.getElementById('taskForm').addEventListener('submit', (e) => this.addTask(e));
+            }
+
+            async loadTasks() {
+                try {
+                    const response = await fetch('/api/tasks');
+                    if (response.ok) {
+                        const tasks = await response.json();
+                        return tasks;
+                    }
+                } catch (error) {
+                    console.error('Error cargando tareas del servidor:', error);
+                }
+                return [];
+            }
+
+            async saveTasks() {
+                try {
+                    const response = await fetch('/api/tasks', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(this.tasks)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Error al guardar tareas');
+                    }
+                    
+                    const result = await response.json();
+                    console.log('Tareas guardadas:', result.message);
+                } catch (error) {
+                    console.error('Error guardando tareas:', error);
+                    alert('Error al guardar las tareas. Asegúrate de que el servidor esté ejecutándose.');
+                }
+                this.updatePendingCount();
+            }
+
+            formatSlot(slot) {
+                const hour = Math.floor(slot / 2);
+                const minute = (slot % 2) * 30;
+                return `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+            }
+
+            getSlotFromTime(timeStr) {
+                const [hour, minute] = timeStr.split(':').map(Number);
+                return hour * 2 + (minute === 30 ? 1 : 0);
+            }
+
+            getSlotsForTask(task) {
+                if (!task.startSlot && task.startSlot !== 0) return [];
+                const slotsNeeded = Math.ceil(task.duration / 30);
+                return Array.from({length: slotsNeeded}, (_, i) => task.startSlot + i);
+            }
+
+            isSlotFree(slot, excludeTaskId = null) {
+                return !this.tasks.some(task => {
+                    if (excludeTaskId && task.id === excludeTaskId) return false;
+                    if (task.startSlot === null || task.startSlot === undefined) return false;
+                    const occupiedSlots = this.getSlotsForTask(task);
+                    return occupiedSlots.includes(slot);
+                });
+            }
+
+            areSlotsFree(startSlot, duration, excludeTaskId = null) {
+                const slotsNeeded = Math.ceil(duration / 30);
+                for (let i = 0; i < slotsNeeded; i++) {
+                    if (!this.isSlotFree(startSlot + i, excludeTaskId)) {
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            async addTask(e) {
+                e.preventDefault();
+                const title = document.getElementById('taskTitle').value;
+                const totalDuration = parseInt(document.getElementById('taskDuration').value);
+                const description = document.getElementById('taskDescription').value;
+
+                const slotsNeeded = Math.ceil(totalDuration / 30);
+                const groupId = Date.now();
+                const tasksToAdd = [];
+
+                for (let i = 0; i < slotsNeeded; i++) {
+                    const isLastPart = i === slotsNeeded - 1;
+                    const remainingMinutes = totalDuration % 30;
+                    const partDuration = isLastPart && remainingMinutes !== 0 ? remainingMinutes : 30;
+                    
+                    const task = {
+                        id: groupId + i,
+                        groupId: groupId,
+                        title: `${title} (Parte ${i + 1}/${slotsNeeded})`,
+                        originalTitle: title,
+                        duration: partDuration,
+                        description: description,
+                        startSlot: null,
+                        completed: false,
+                        createdAt: new Date().toISOString(),
+                        partNumber: i + 1,
+                        totalParts: slotsNeeded
+                    };
+                    
+                    tasksToAdd.push(task);
+                }
+
+                this.tasks.push(...tasksToAdd);
+                await this.saveTasks();
+                this.renderPendingTasks();
+                this.resetForm();
+            }
+
+            async deleteTask(id, deleteGroup = false) {
+                const taskToDelete = this.tasks.find(t => t.id === id);
+                
+                if (deleteGroup && taskToDelete?.groupId) {
+                    this.tasks = this.tasks.filter(task => task.groupId !== taskToDelete.groupId);
+                } else {
+                    this.tasks = this.tasks.filter(task => task.id !== id);
+                }
+                
+                await this.saveTasks();
+                this.renderPendingTasks();
+                this.renderTimeline();
+            }
+
+            async deleteSelectedTasks() {
+                if (this.selectedTasks.size === 0) return;
+                
+                if (confirm(`¿Eliminar ${this.selectedTasks.size} tareas seleccionadas?`)) {
+                    this.tasks = this.tasks.filter(task => !this.selectedTasks.has(task.id));
+                    this.selectedTasks.clear();
+                    await this.saveTasks();
+                    this.renderPendingTasks();
+                    this.renderTimeline();
+                }
+            }
+
+            async toggleComplete(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    task.completed = !task.completed;
+                    await this.saveTasks();
+                    this.renderTimeline();
+                }
+            }
+
+            async editTask(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    document.getElementById('taskTitle').value = task.originalTitle || task.title.replace(/ \(Parte \d+\/\d+\)$/, '');
+                    document.getElementById('taskDuration').value = this.tasks
+                        .filter(t => t.groupId === task.groupId)
+                        .reduce((sum, t) => sum + t.duration, 0);
+                    document.getElementById('taskDescription').value = task.description;
+                    
+                    await this.deleteTask(id, true);
+                }
+            }
+
+            async scheduleTask(id, startSlot) {
+                // Si hay tareas seleccionadas, programar todas
+                const tasksToSchedule = this.selectedTasks.size > 0 
+                    ? Array.from(this.selectedTasks).map(taskId => this.tasks.find(t => t.id === taskId)).filter(t => t.startSlot === null)
+                    : [this.tasks.find(t => t.id === id)];
+                
+                if (tasksToSchedule.length === 0) return;
+
+                let currentSlot = startSlot;
+                
+                for (const task of tasksToSchedule) {
+                    if (!this.isSlotFree(currentSlot, task.id)) {
+                        alert(`No hay espacio para "${task.title}" en ${this.formatSlot(currentSlot)}`);
+                        break;
+                    }
+                    
+                    task.startSlot = currentSlot;
+                    currentSlot++;
+                }
+                
+                await this.saveTasks();
+                this.selectedTasks.clear();
+                this.renderPendingTasks();
+                this.renderTimeline();
+            }
+
+            async unscheduleTask(id) {
+                const task = this.tasks.find(t => t.id === id);
+                if (task) {
+                    task.startSlot = null;
+                    await this.saveTasks();
+                    this.renderPendingTasks();
+                    this.renderTimeline();
+                }
+            }
+
+            resetForm() {
+                document.getElementById('taskForm').reset();
+                document.getElementById('taskDuration').value = '60';
+            }
+
+            getPendingTasks() {
+                return this.tasks.filter(task => task.startSlot === null || task.startSlot === undefined);
+            }
+
+            getScheduledTasks() {
+                return this.tasks.filter(task => task.startSlot !== null && task.startSlot !== undefined);
+            }
+
+            getTaskAtSlot(slot) {
+                return this.tasks.find(task => {
+                    if (task.startSlot === null || task.startSlot === undefined) return false;
+                    return task.startSlot === slot;
+                });
+            }
+
+            updatePendingCount() {
+                const count = this.getPendingTasks().length;
+                document.getElementById('pendingCount').textContent = count;
+            }
+
+            toggleTaskSelection(id) {
+                if (this.selectedTasks.has(id)) {
+                    this.selectedTasks.delete(id);
+                } else {
+                    this.selectedTasks.add(id);
+                }
+                this.renderPendingTasks();
+            }
+
+            selectAll() {
+                const pendingTasks = this.getPendingTasks();
+                pendingTasks.forEach(task => this.selectedTasks.add(task.id));
+                this.renderPendingTasks();
+            }
+
+            deselectAll() {
+                this.selectedTasks.clear();
+                this.renderPendingTasks();
+            }
+
+            renderPendingTasks() {
+                const list = document.getElementById('pendingList');
+                list.innerHTML = '';
+
+                const pendingTasks = this.getPendingTasks();
+
+                // Mostrar/ocultar acciones masivas
+                const bulkActions = document.getElementById('bulkActions');
+                const selectedCount = document.getElementById('selectedCount');
+                
+                if (this.selectedTasks.size > 0) {
+                    bulkActions.style.display = 'flex';
+                    selectedCount.textContent = `${this.selectedTasks.size} seleccionadas`;
+                } else {
+                    bulkActions.style.display = 'none';
+                }
+
+                if (pendingTasks.length === 0) {
+                    list.innerHTML = '<p style="color: #a99e8a; text-align: center; font-style: italic;">No hay tareas pendientes</p>';
+                    return;
+                }
+
+                // Agrupar tareas por groupId
+                const groupedTasks = {};
+                pendingTasks.forEach(task => {
+                    if (task.groupId) {
+                        if (!groupedTasks[task.groupId]) {
+                            groupedTasks[task.groupId] = [];
+                        }
+                        groupedTasks[task.groupId].push(task);
+                    } else {
+                        groupedTasks[`single-${task.id}`] = [task];
+                    }
+                });
+
+                // Renderizar grupos
+                Object.values(groupedTasks).forEach(group => {
+                    group.forEach((task, index) => {
+                        const taskEl = document.createElement('div');
+                        taskEl.className = 'task-item';
+                        if (this.selectedTasks.has(task.id)) {
+                            taskEl.classList.add('selected');
+                        }
+                        taskEl.draggable = true;
+                        taskEl.dataset.taskId = task.id;
+                        
+                        let actionsHtml = `
+                            <input type="checkbox" class="task-checkbox" ${this.selectedTasks.has(task.id) ? 'checked' : ''} 
+                                   onclick="event.stopPropagation(); planner.toggleTaskSelection(${task.id})">
+                            <button class="btn-tiny btn-warning" onclick="planner.editTask(${task.id})">✏️</button>
+                            <button class="btn-tiny btn-danger" onclick="planner.deleteTask(${task.id})">🗑️</button>
+                        `;
+                        
+                        if (task.groupId && index === 0) {
+                            actionsHtml += `
+                                <button class="btn-tiny btn-danger delete-group-btn" onclick="planner.deleteTask(${task.id}, true)" title="Eliminar todas las partes">
+                                    🗑️×${group.length}
+                                </button>
+                            `;
+                        }
+                        
+                        taskEl.innerHTML = `
+                            <div class="task-item-title">
+                                ${task.originalTitle || task.title}
+                                ${task.groupId ? `<span class="task-group-indicator">Parte ${task.partNumber}/${task.totalParts}</span>` : ''}
+                            </div>
+                            <div class="task-item-duration">⏱️ ${task.duration} minutos</div>
+                            ${task.description ? `<div style="color: #6b5d54; font-size: 0.85em; margin-top: 5px;">${task.description}</div>` : ''}
+                            <div class="task-item-actions">
+                                ${actionsHtml}
+                            </div>
+                        `;
+                        
+                        list.appendChild(taskEl);
+                    });
+                });
+            }
+
+            renderTimeline() {
+                const timeline = document.getElementById('timeline');
+                timeline.innerHTML = '';
+
+                this.slots.forEach(slot => {
+                    const hourSlot = document.createElement('div');
+                    hourSlot.className = 'hour-slot';
+                    hourSlot.dataset.slot = slot;
+                    
+                    const hourLabel = document.createElement('div');
+                    hourLabel.className = 'hour-label';
+                    hourLabel.textContent = this.formatSlot(slot);
+                    
+                    const hourContent = document.createElement('div');
+                    hourContent.className = 'hour-content';
+                    
+                    const task = this.getTaskAtSlot(slot);
+                    
+                    if (task) {
+                        const taskCard = this.createScheduledTaskCard(task);
+                        hourContent.appendChild(taskCard);
+                        hourSlot.classList.add('slot-occupied');
+                    } else {
+                        hourContent.innerHTML = '<div class="empty-slot">Arrastra una tarea aquí</div>';
+                    }
+                    
+                    hourSlot.appendChild(hourLabel);
+                    hourSlot.appendChild(hourContent);
+                    timeline.appendChild(hourSlot);
+                });
+            }
+
+            createScheduledTaskCard(task) {
+                const card = document.createElement('div');
+                card.className = `task-card ${task.completed ? 'completed' : ''}`;
+                
+                const taskHeader = document.createElement('div');
+                taskHeader.className = 'task-header';
+                
+                const title = document.createElement('div');
+                title.className = 'task-title';
+                const displayTitle = task.originalTitle || task.title.replace(/ \(Parte \d+\/\d+\)$/, '');
+                title.innerHTML = `⏱️ ${task.duration} min - ${displayTitle} ${task.partNumber ? `(P${task.partNumber})` : ''}`;
+                
+                const actions = document.createElement('div');
+                actions.className = 'task-actions';
+                
+                const completeBtn = document.createElement('button');
+                completeBtn.className = `btn-tiny ${task.completed ? 'btn-danger' : 'btn-success'}`;
+                completeBtn.textContent = task.completed ? '✗' : '✓';
+                completeBtn.onclick = () => this.toggleComplete(task.id);
+                
+                const unscheduleBtn = document.createElement('button');
+                unscheduleBtn.className = 'btn-tiny btn-warning';
+                unscheduleBtn.textContent = '↩️';
+                unscheduleBtn.onclick = () => this.unscheduleTask(task.id);
+                unscheduleBtn.title = 'Quitar del horario';
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'btn-tiny btn-danger';
+                deleteBtn.textContent = '🗑️';
+                deleteBtn.onclick = () => this.deleteTask(task.id);
+                
+                actions.appendChild(completeBtn);
+                actions.appendChild(unscheduleBtn);
+                actions.appendChild(deleteBtn);
+                
+                taskHeader.appendChild(title);
+                taskHeader.appendChild(actions);
+                
+                card.appendChild(taskHeader);
+                
+                if (task.description) {
+                    const desc = document.createElement('div');
+                    desc.className = 'task-description';
+                    desc.textContent = task.description;
+                    card.appendChild(desc);
+                }
+                
+                return card;
+            }
+
+            setupDragAndDrop() {
+                document.addEventListener('dragstart', (e) => {
+                    if (e.target.classList.contains('task-item')) {
+                        const taskId = parseInt(e.target.dataset.taskId);
+                        
+                        // Si la tarea arrastrada no está seleccionada, deseleccionar todo y seleccionar solo esta
+                        if (!this.selectedTasks.has(taskId)) {
+                            this.deselectAll();
+                            this.selectedTasks.add(taskId);
+                            this.renderPendingTasks();
+                        }
+                        
+                        this.draggedTask = taskId;
+                        e.target.classList.add('dragging');
+                    }
+                });
+
+                document.addEventListener('dragend', (e) => {
+                    if (e.target.classList.contains('task-item')) {
+                        e.target.classList.remove('dragging');
+                    }
+                });
+
+                document.addEventListener('dragover', (e) => {
+                    const hourSlot = e.target.closest('.hour-slot');
+                    if (hourSlot && this.selectedTasks.size > 0) {
+                        e.preventDefault();
+                        hourSlot.classList.add('drag-over');
+                    }
+                });
+
+                document.addEventListener('dragleave', (e) => {
+                    const hourSlot = e.target.closest('.hour-slot');
+                    if (hourSlot) {
+                        hourSlot.classList.remove('drag-over');
+                    }
+                });
+
+                document.addEventListener('drop', (e) => {
+                    const hourSlot = e.target.closest('.hour-slot');
+                    if (hourSlot && this.selectedTasks.size > 0) {
+                        e.preventDefault();
+                        const slot = parseInt(hourSlot.dataset.slot);
+                        this.scheduleTask(this.draggedTask, slot);
+                        hourSlot.classList.remove('drag-over');
+                    }
+                });
+            }
+        }
+
+        async function clearAllTasks() {
+            if (confirm('¿Estás seguro de eliminar todas las tareas (pendientes y programadas)?')) {
+                try {
+                    const response = await fetch('/api/tasks/clear', {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        location.reload();
+                    } else {
+                        alert('Error al limpiar las tareas');
+                    }
+                } catch (error) {
+                    console.error('Error limpiando tareas:', error);
+                    alert('Error al conectar con el servidor');
+                }
+            }
+        }
+
+        const planner = new DailyPlanner();
+    </script>
+</body>
+</html>

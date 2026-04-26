@@ -1,0 +1,110 @@
+﻿/* ----------  shared.css  ---------- */
+/* Estética vintage-clara para barra de navegación y utilidades comunes */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+
+:root {
+  --fondo-papel: #f9f6f0;
+  --fondo-papel-osc: #fffef9;
+  --primario:      #8a9b6e;
+  --primario-os:   #7a8a5e;
+  --contraste:     #6b5d54;
+  --acento-terr:   #b5847a;
+  --acento-ocr:    #c9a66a;
+  --texto:         #3a362e;
+  --texto-sue:     #6b5d54;
+  --borde:         #d8cfc0;
+  --sombra:        rgba(90, 78, 66, .15);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Source Sans Pro', sans-serif;
+  background: var(--fondo-papel) url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d4c8b2' fill-opacity='.08' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+/* ---------- Barra de navegación ---------- */
+.navbar {
+  display: flex;
+  gap: 1.2rem;
+  padding: .9rem 1.5rem;
+  background: var(--fondo-papel-osc);
+  border-bottom: 1px solid var(--borde);
+  box-shadow: 0 2px 6px var(--sombra);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-link {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--texto-sue);
+  text-decoration: none;
+  padding: .4rem .8rem;
+  border-radius: 3px;
+  transition: all .25s;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background: var(--primario);
+  color: var(--fondo-papel-osc);
+  box-shadow: 0 3px 8px var(--sombra);
+}
+
+.nav-link.active {
+  background: var(--contraste);
+  color: var(--fondo-papel-osc);
+}
+
+/* ---------- Utilidades rápidas ---------- */
+.btn {
+  display: inline-block;
+  background: var(--primario);
+  color: var(--fondo-papel-osc);
+  border: none;
+  padding: .6rem 1.2rem;
+  border-radius: 3px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .25s;
+  box-shadow: 0 2px 5px var(--sombra);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px var(--sombra);
+  background: var(--primario-os);
+}
+
+.btn-danger  { background: var(--acento-terr); }
+.btn-danger:hover { background: #a5766c; }
+
+.btn-warning { background: var(--acento-ocr); }
+.btn-warning:hover { background: #b8975a; }
+
+/* ---------- Scroll vintage ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fondo-papel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--borde);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primario);
+}

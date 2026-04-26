@@ -1,0 +1,562 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas SMART - Gestor de Objetivos</title>
+    <link rel="stylesheet" href="shared.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #f9f6f0 url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4c8b2' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            color: #3a362e;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: #5a4e42;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(90, 78, 66, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-section, .goals-section {
+            background: #fffef9;
+            border-radius: 4px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(90, 78, 66, 0.1);
+            border: 1px solid #d8cfc0;
+        }
+
+        .form-section h2, .goals-section h2 {
+            color: #6b5d54;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #5a4e42;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b8aea0;
+            border-radius: 3px;
+            font-size: 15px;
+            transition: all 0.3s;
+            background: #fffef9;
+            font-family: 'Source Sans Pro', sans-serif;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: #8a9b6e;
+            box-shadow: 0 0 0 2px rgba(138, 155, 110, 0.2);
+        }
+
+        .smart-criteria {
+            background: #f0ede6;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border: 1px solid #d8cfc0;
+        }
+
+        .smart-criteria h3 {
+            color: #6b5d54;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+        }
+
+        .criteria-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .criteria-item input[type="checkbox"] {
+            width: auto;
+            margin-right: 10px;
+            accent-color: #8a9b6e;
+        }
+
+        .criteria-item label {
+            margin-bottom: 0;
+            font-size: 0.95em;
+        }
+
+        .btn {
+            background: #8a9b6e;
+            color: #fffef9;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 3px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 6px rgba(90, 78, 66, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(90, 78, 66, 0.25);
+            background: #7a8a5e;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin-left: 5px;
+            border-radius: 3px;
+            border: none;
+            cursor: pointer;
+            color: #fffef9;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #b5847a;
+        }
+
+        .btn-danger:hover {
+            background: #a5766c;
+        }
+
+        .btn-success {
+            background: #8a9b6e;
+        }
+
+        .btn-success:hover {
+            background: #7a8a5e;
+        }
+
+        .goal-item {
+            background: #f7f5f0;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            border-left: 4px solid #8a9b6e;
+            position: relative;
+            border: 1px solid #d8cfc0;
+            transition: all 0.3s;
+        }
+
+        .goal-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(90, 78, 66, 0.1);
+        }
+
+        .goal-item h3 {
+            color: #3a362e;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3em;
+        }
+
+        .goal-item p {
+            color: #6b5d54;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .goal-item .meta-info {
+            font-size: 13px;
+            color: #8a8a7d;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .goal-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0ddd4;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(90, 78, 66, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8a9b6e 0%, #a6b487 100%);
+            border-radius: 5px;
+            transition: width 0.4s ease;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #a99e8a;
+            padding: 40px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            color: #6b5d54;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #8a9b6e;
+            color: #fffef9;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(90, 78, 66, 0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1000;
+            font-weight: 600;
+            border: 1px solid #6b5d54;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .goal-item .urgent {
+            border-left-color: #b5847a;
+        }
+
+        .goal-item input[type="range"] {
+            width: 150px;
+            accent-color: #8a9b6e;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="Horario-diario.html" class="nav-link">📅 Planificador de Tareas</a>
+        <a href="metas-smart.html" class="nav-link active">🎯 Metas SMART</a>
+    </nav>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Gestor de Metas SMART</h1>
+            <p>Establece y alcanza tus objetivos</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>📝 Nueva Meta SMART</h2>
+                <form id="goalForm">
+                    <div class="form-group">
+                        <label for="goalTitle">Título de la Meta:</label>
+                        <input type="text" id="goalTitle" required placeholder="Ej: Aprender programación web">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalDescription">Descripción:</label>
+                        <textarea id="goalDescription" rows="3" placeholder="Describe tu meta en detalle..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalDeadline">Fecha límite:</label>
+                        <input type="date" id="goalDeadline" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="goalCategory">Categoría:</label>
+                        <select id="goalCategory">
+                            <option value="personal">Personal</option>
+                            <option value="profesional">Profesional</option>
+                            <option value="salud">Salud</option>
+                            <option value="educacion">Educación</option>
+                            <option value="finanzas">Finanzas</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="smart-criteria">
+                        <h3>✅ Criterios SMART</h3>
+                        <div class="criteria-item">
+                            <input type="checkbox" id="specific">
+                            <label for="specific"><strong>S</strong>pecífica: ¿Está claramente definida?</label>
+                        </div>
+                        <div class="criteria-item">
+                            <input type="checkbox" id="measurable">
+                            <label for="measurable"><strong>M</strong>edible: ¿Se puede medir el progreso?</label>
+                        </div>
+                        <div class="criteria-item">
+                            <input type="checkbox" id="achievable">
+                            <label for="achievable"><strong>A</strong>lcanzable: ¿Es realista?</label>
+                        </div>
+                        <div class="criteria-item">
+                            <input type="checkbox" id="relevant">
+                            <label for="relevant"><strong>R</strong>elevante: ¿Es importante para ti?</label>
+                        </div>
+                        <div class="criteria-item">
+                            <input type="checkbox" id="timeBound">
+                            <label for="timeBound"><strong>T</strong>emporal: ¿Tiene fecha límite?</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">🚀 Crear Meta</button>
+                </form>
+            </div>
+
+            <div class="goals-section">
+                <h2>📋 Mis Metas</h2>
+                <div id="goalsList">
+                    <div class="empty-state">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                        <h3>Aún no tienes metas</h3>
+                        <p>¡Crea tu primera meta SMART y comienza a alcanzar tus objetivos!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script>
+        class GoalManager {
+            constructor() {
+                this.goals = [];
+                this.init();
+            }
+
+            async init() {
+                this.goals = await this.loadGoals();
+                this.bindEvents();
+                this.renderGoals();
+            }
+
+            bindEvents() {
+                document.getElementById('goalForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.createGoal();
+                });
+            }
+
+            async loadGoals() {
+                try {
+                    const response = await fetch('/api/goals');
+                    if (response.ok) {
+                        const goals = await response.json();
+                        return goals;
+                    }
+                } catch (error) {
+                    console.error('Error cargando metas del servidor:', error);
+                }
+                return [];
+            }
+
+            async saveGoals() {
+                try {
+                    const response = await fetch('/api/goals', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(this.goals)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Error al guardar metas');
+                    }
+                    
+                    const result = await response.json();
+                    console.log('Metas guardadas:', result.message);
+                } catch (error) {
+                    console.error('Error guardando metas:', error);
+                    alert('Error al guardar las metas. Asegúrate de que el servidor esté ejecutándose.');
+                }
+            }
+
+            async createGoal() {
+                const title = document.getElementById('goalTitle').value;
+                const description = document.getElementById('goalDescription').value;
+                const deadline = document.getElementById('goalDeadline').value;
+                const category = document.getElementById('goalCategory').value;
+
+                const smartCriteria = {
+                    specific: document.getElementById('specific').checked,
+                    measurable: document.getElementById('measurable').checked,
+                    achievable: document.getElementById('achievable').checked,
+                    relevant: document.getElementById('relevant').checked,
+                    timeBound: document.getElementById('timeBound').checked
+                };
+
+                const goal = {
+                    id: Date.now(),
+                    title,
+                    description,
+                    deadline,
+                    category,
+                    smartCriteria,
+                    progress: 0,
+                    completed: false,
+                    createdAt: new Date().toISOString()
+                };
+
+                this.goals.push(goal);
+                await this.saveGoals();
+                this.renderGoals();
+                this.resetForm();
+                this.showNotification('¡Meta creada exitosamente! 🎉');
+            }
+
+            async updateProgress(id, progress) {
+                const goal = this.goals.find(g => g.id === id);
+                if (goal) {
+                    goal.progress = parseInt(progress);
+                    goal.completed = goal.progress >= 100;
+                    await this.saveGoals();
+                    this.renderGoals();
+                    this.showNotification('Progreso actualizado ✅');
+                }
+            }
+
+            async deleteGoal(id) {
+                if (confirm('¿Estás seguro de eliminar esta meta?')) {
+                    this.goals = this.goals.filter(g => g.id !== id);
+                    await this.saveGoals();
+                    this.renderGoals();
+                    this.showNotification('Meta eliminada 🗑️');
+                }
+            }
+
+            resetForm() {
+                document.getElementById('goalForm').reset();
+            }
+
+            renderGoals() {
+                const container = document.getElementById('goalsList');
+                
+                if (this.goals.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+                            <h3>Aún no tienes metas</h3>
+                            <p>¡Crea tu primera meta SMART y comienza a alcanzar tus objetivos!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const sortedGoals = this.goals.sort((a, b) => new Date(a.deadline) - new Date(b.deadline));
+
+                container.innerHTML = sortedGoals.map(goal => this.createGoalHTML(goal)).join('');
+            }
+
+            createGoalHTML(goal) {
+                const daysUntilDeadline = Math.ceil((new Date(goal.deadline) - new Date()) / (1000 * 60 * 60 * 24));
+                const deadlineClass = daysUntilDeadline <= 7 ? 'urgent' : '';
+                const smartScore = Object.values(goal.smartCriteria).filter(Boolean).length;
+
+                return `
+                    <div class="goal-item ${deadlineClass}">
+                        <div class="goal-actions">
+                            <button class="btn btn-small btn-success" onclick="goalManager.updateProgress(${goal.id}, Math.min(100, ${goal.progress} + 10))">+10%</button>
+                            <button class="btn btn-small btn-danger" onclick="goalManager.deleteGoal(${goal.id})">Eliminar</button>
+                        </div>
+                        <h3>${goal.title}</h3>
+                        <p>${goal.description}</p>
+                        <div class="meta-info">
+                            📅 Vence: ${new Date(goal.deadline).toLocaleDateString()} | 
+                            📂 ${goal.category} | 
+                            SMART: ${smartScore}/5
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${goal.progress}%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+                            <span>Progreso: ${goal.progress}%</span>
+                            <input type="range" min="0" max="100" value="${goal.progress}" 
+                                   onchange="goalManager.updateProgress(${goal.id}, this.value)">
+                        </div>
+                        ${goal.completed ? '<div style="color: #8a9b6e; font-weight: bold; margin-top: 10px;">¡Meta completada! 🎉</div>' : ''}
+                    </div>
+                `;
+            }
+
+            showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        const goalManager = new GoalManager();
+        document.getElementById('goalDeadline').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
